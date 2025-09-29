@@ -198,6 +198,26 @@
   100% { background-position: 0% 50%; }
 }
 
+@keyframes gradient-flow {
+  0% {
+    background-position: 0% 50%;
+    opacity: 0.8;
+  }
+  50% {
+    background-position: 100% 50%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 0% 50%;
+    opacity: 0.8;
+  }
+}
+
+.animate-gradient-flow {
+  animation: gradient-flow 8s ease infinite;
+  background-size: 200% 200%;
+}
+
 @keyframes pulse-ring {
   0% { transform: scale(0.8); opacity: 1; }
   100% { transform: scale(2.4); opacity: 0; }

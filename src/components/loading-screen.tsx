@@ -30,20 +30,12 @@ export default function LoadingScreen() {
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 transition-opacity duration-500 p-4">
-      {/* NEMESIS Logo */}
-      <div className="relative w-full max-w-md mb-6">
-        <img 
-          src="/src/components/assets/Generated Image September 25, 2025 - 10_45PM.png" 
-          alt="NEMESIS 2025" 
-          className="w-full h-auto max-h-[200px] object-contain animate-float mx-auto rounded-2xl"
-          style={{ animationDuration: '8s' }}
-        />
-      </div>
-      
       <div className="text-center w-full max-w-2xl mx-auto">
         {/* Animated Title */}
-        <h1 className="font-calligraphy text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-purple-500 to-blue-400 mb-2">
-          NEMESIS 2025
+        <h1 className="font-calligraphy text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-2">
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 bg-[length:200%_auto] animate-gradient">
+            NEMESIS 2025
+          </span>
         </h1>
         
         <p className="text-xl md:text-2xl text-gray-300 mb-8 animate-pulse">

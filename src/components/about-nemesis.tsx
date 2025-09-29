@@ -50,11 +50,7 @@ export default function AboutNemesis() {
               <p className="text-gray-300" data-testid="text-event-date">October-14, 2025</p>
             </div>
 
-            <div className="glass rounded-2xl p-6 card-hover">
-              <i className="fas fa-users text-purple-400 text-2xl mb-3"></i>
-              <h4 className="font-semibold text-lg mb-2">Expected Participants</h4>
-              <p className="text-gray-300" data-testid="text-participants">1000+ Students</p>
-            </div>
+            
 
             <div className="glass rounded-2xl p-6 card-hover">
               <i className="fas fa-trophy text-blue-400 text-2xl mb-3"></i>

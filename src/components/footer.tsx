@@ -1,9 +1,9 @@
 export default function Footer() {
   const socialLinks = [
-    { icon: "fab fa-facebook-f", color: "from-blue-500 to-purple-500", testId: "social-facebook" },
-    { icon: "fab fa-twitter", color: "from-blue-400 to-blue-600", testId: "social-twitter" },
-    { icon: "fab fa-instagram", color: "from-purple-500 to-pink-500", testId: "social-instagram" },
-    { icon: "fab fa-linkedin-in", color: "from-blue-600 to-blue-800", testId: "social-linkedin" }
+    { icon: "fab fa-facebook-f", color: "from-blue-500 to-purple-500", testId: "social-facebook", url: "#" },
+    { icon: "fab fa-twitter", color: "from-blue-400 to-blue-600", testId: "social-twitter", url: "#" },
+    { icon: "fab fa-instagram", color: "from-purple-500 to-pink-500", testId: "social-instagram", url: "https://www.instagram.com/nemesis.2k25?igsh=MWZ6NjZzd3QyaG9wbw==" },
+    { icon: "fab fa-linkedin-in", color: "from-blue-600 to-blue-800", testId: "social-linkedin", url: "#" }
   ];
 
   const quickLinks = [
@@ -43,7 +43,9 @@ export default function Footer() {
               {socialLinks.map((link, index) => (
                 <a 
                   key={index}
-                  href="#" 
+                  href={link.url} 
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`w-10 h-10 bg-gradient-to-br ${link.color} rounded-lg flex items-center justify-center hover:scale-110 transition-transform duration-300`}
                   data-testid={link.testId}
                 >

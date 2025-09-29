@@ -1,4 +1,13 @@
+import { useState, useEffect } from 'react';
+
 export default function HeroSection() {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
+  // Fallback to a solid color if image fails to load
+  const backgroundStyle = imageError 
+    ? { backgroundColor: '#1e1b4b' } // A dark blue color as fallback
+    : {};
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -7,14 +16,19 @@ export default function HeroSection() {
   };
 
   return (
-    <section id="home" className="min-h-screen pt-24 md:pt-28 flex items-center justify-center relative overflow-hidden">
+    <section id="home" className="min-h-screen pt-24 md:pt-28 flex items-center justify-center relative overflow-hidden" style={backgroundStyle}>
       {/* Background Image and Overlay */}
       <div className="absolute inset-0">
-        <img 
-          src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
-          alt="Modern college campus" 
-          className="w-full h-full object-cover"
-        />
+        {!imageError && (
+          <img 
+            src="https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
+            alt="" 
+            className={`w-full h-full object-cover transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            onLoad={() => setImageLoaded(true)}
+            onError={() => setImageError(true)}
+            loading="eager"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-br from-purple-900/80 via-blue-900/60 to-slate-900/80"></div>
       </div>
 

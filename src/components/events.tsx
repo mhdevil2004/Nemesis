@@ -229,6 +229,93 @@ const Events: React.FC = () => {
           </div>
         </div>
       </div>
+      
+      {/* Coordinators Section */}
+      <div className="max-w-7xl mx-auto mt-20 relative">
+        <div className="text-center mb-16">
+          <h2 className="font-elegant text-4xl md:text-6xl font-bold gradient-text mb-6">Event Coordinators</h2>
+          <div className="w-24 h-1 bg-gradient-to-r from-yellow-400 to-purple-500 mx-auto mb-6"></div>
+        </div>
+
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Student Coordinators */}
+          <div className="glass rounded-3xl p-8 text-center">
+            <div className="bg-gradient-to-br from-yellow-400 to-purple-500 p-1 rounded-full w-32 h-32 mx-auto mb-6">
+              <div className="bg-slate-900 rounded-full w-full h-full flex items-center justify-center">
+                <i className="fas fa-user-graduate text-4xl text-yellow-400"></i>
+              </div>
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-2">Student Coordinators</h3>
+            <div className="space-y-4 mt-6 text-left">
+              <div className="bg-slate-800/50 p-4 rounded-xl">
+                <p className="text-yellow-400 font-medium">Final Year</p>
+                <p className="text-white">Reshan Hameed</p>
+                <a href="tel:9789511971" className="text-blue-400 hover:underline flex items-center justify-center mt-1">
+                  <i className="fas fa-phone-alt mr-2"></i> 97895 11971
+                </a>
+              </div>
+              
+              <div className="bg-slate-800/50 p-4 rounded-xl">
+                <p className="text-purple-400 font-medium">Third Year</p>
+                <p className="text-white">Karthikeyan</p>
+                <a href="tel:7708302242" className="text-blue-400 hover:underline flex items-center justify-center mt-1">
+                  <i className="fas fa-phone-alt mr-2"></i> 77083 02242
+                </a>
+              </div>
+              
+              <div className="bg-slate-800/50 p-4 rounded-xl">
+                <p className="text-blue-400 font-medium">Second Year</p>
+                <p className="text-white">Vijay</p>
+                <a href="tel:9345457246" className="text-blue-400 hover:underline flex items-center justify-center mt-1">
+                  <i className="fas fa-phone-alt mr-2"></i> 93454 57246
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Staff Coordinators */}
+          <div className="glass rounded-3xl p-8 text-center">
+            <div className="bg-gradient-to-br from-purple-500 to-blue-500 p-1 rounded-full w-32 h-32 mx-auto mb-6">
+              <div className="bg-slate-900 rounded-full w-full h-full flex items-center justify-center">
+                <i className="fas fa-chalkboard-teacher text-4xl text-purple-400"></i>
+              </div>
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-2">Staff Coordinators</h3>
+            <div className="space-y-4 mt-6 text-left">
+              <div className="bg-slate-800/50 p-4 rounded-xl">
+                <p className="text-white font-medium">Mrs. K. BAVITHA (AP, AI&DS)</p>
+                <a href="tel:9003605629" className="text-blue-400 hover:underline flex items-center justify-center mt-2">
+                  <i className="fas fa-phone-alt mr-2"></i> 90036 05629
+                </a>
+              </div>
+              
+              <div className="bg-slate-800/50 p-4 rounded-xl">
+                <p className="text-white font-medium">Mrs. M. N. NISHANTHI (AP, AI&DS)</p>
+                <a href="tel:8428303052" className="text-blue-400 hover:underline flex items-center justify-center mt-2">
+                  <i className="fas fa-phone-alt mr-2"></i> 84283 03052
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* HOD */}
+          <div className="glass rounded-3xl p-8 text-center">
+            <div className="bg-gradient-to-br from-blue-500 to-cyan-400 p-1 rounded-full w-32 h-32 mx-auto mb-6">
+              <div className="bg-slate-900 rounded-full w-full h-full flex items-center justify-center">
+                <i className="fas fa-user-tie text-4xl text-blue-400"></i>
+              </div>
+            </div>
+            <h3 className="text-2xl font-bold text-white mb-2">Head of Department</h3>
+            <div className="bg-slate-800/50 p-6 rounded-xl mt-6">
+              <p className="text-white font-medium">Mrs. Jenefa</p>
+              <a href="tel:7708661151" className="text-blue-400 hover:underline flex items-center justify-center mt-2 text-lg">
+                <i className="fas fa-phone-alt mr-2"></i> 77086 61151
+              </a>
+              <p className="text-yellow-400 mt-4 text-sm">HOD, AI & DS Department</p>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 };

@@ -1,9 +1,11 @@
+import React from "react";
+
 export default function LocationMap() {
   const quickLinks = [
-    { icon: "fas fa-user-plus", text: "Registration", color: "text-yellow-400" },
-    { icon: "fas fa-calendar", text: "Schedule", color: "text-purple-400" },
-    { icon: "fas fa-bed", text: "Accommodation", color: "text-blue-400" },
-    { icon: "fas fa-question-circle", text: "FAQ", color: "text-green-400" }
+    { icon: "fas fa-user-plus", text: "Registration", color: "text-yellow-400", href: "#" },
+    { icon: "fas fa-calendar", text: "Schedule", color: "text-purple-400", href: "#" },
+    { icon: "fas fa-bed", text: "Accommodation", color: "text-blue-400", href: "#" },
+    { icon: "fas fa-question-circle", text: "FAQ", color: "text-green-400", href: "#" }
   ];
 
   return (
@@ -35,13 +37,15 @@ export default function LocationMap() {
               ></iframe>
             </div>
             
-            <button 
-              className="w-full bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white font-semibold py-3 rounded-xl transition-all duration-300 hover:scale-105"
-              data-testid="button-get-directions"
+            <a 
+              href="https://www.google.com/maps/dir/?api=1&destination=Annai+Vailankanni+College+of+Engineering,+AVK+Nagar,+Pothaiyadi+Salai,+Azhagappapuram.P.O,+Kanyakumari,+Tamil+Nadu,+India"
+              target="_blank" 
+              rel="noopener noreferrer"
+              className="w-full block text-center bg-gradient-to-r from-yellow-400 to-orange-500 hover:from-yellow-500 hover:to-orange-600 text-white font-semibold py-3 rounded-xl transition-all duration-300 hover:scale-105"
             >
               <i className="fas fa-directions mr-2"></i>
               Get Directions
-            </button>
+            </a>
           </div>
 
           {/* Contact Information */}
@@ -56,7 +60,7 @@ export default function LocationMap() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-2">Address</h4>
-                    <p className="text-gray-300" data-testid="text-college-address">
+                    <p className="text-gray-300">
                       Annai Vailankanni College of Engineering<br/>
                       AVK Nagar, Pothaiyadi Salai<br/>
                       Azhagappapuram.P.O, Kanyakumari<br/>
@@ -71,8 +75,8 @@ export default function LocationMap() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-2">Email</h4>
-                    <p className="text-gray-300" data-testid="text-college-email">info@avce.edu.in</p>
-                    <p className="text-gray-300" data-testid="text-nemesis-email">nemesis2025@avce.edu.in</p>
+                    <p className="text-gray-300">info@avce.edu.in</p>
+                    <p className="text-gray-300">nemesis2025@avce.edu.in</p>
                   </div>
                 </div>
 
@@ -82,8 +86,8 @@ export default function LocationMap() {
                   </div>
                   <div>
                     <h4 className="font-semibold text-lg mb-2">Phone</h4>
-                    <p className="text-gray-300" data-testid="text-college-phone">+91 04652 266500</p>
-                    <p className="text-gray-300" data-testid="text-nemesis-phone">+91 9876543210 (NEMESIS Helpline)</p>
+                    <p className="text-gray-300">+91 04652 266500</p>
+                    <p className="text-gray-300">+91 9876543210 (NEMESIS Helpline)</p>
                   </div>
                 </div>
               </div>
@@ -94,14 +98,14 @@ export default function LocationMap() {
               <h3 className="font-elegant text-2xl font-semibold mb-6 text-blue-400">Quick Links</h3>
               <div className="grid grid-cols-2 gap-4">
                 {quickLinks.map((link, index) => (
-                  <button 
-                    key={index}
+                  <a 
+                    key={index} 
+                    href={link.href} 
                     className="glass-dark hover:bg-white/10 p-4 rounded-xl text-left transition-all duration-300 hover:scale-105"
-                    data-testid={`quick-link-${link.text.toLowerCase()}`}
                   >
                     <i className={`${link.icon} ${link.color} mb-2`}></i>
                     <p className="font-semibold">{link.text}</p>
-                  </button>
+                  </a>
                 ))}
               </div>
             </div>
