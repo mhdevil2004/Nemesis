@@ -1,4 +1,185 @@
-export default function Events() {
+import React from 'react';
+
+interface EventItem {
+  id: string;
+  title: string;
+  description: string;
+  image: string;
+  color: 'yellow' | 'purple' | 'blue' | 'green' | 'red' | 'pink' | 'indigo';
+  rules: string[];
+  teamSize: string;
+  tags: string[];
+}
+
+const EventCard: React.FC<{ event: EventItem }> = ({ event }) => {
+  const colorVariants = {
+    yellow: 'text-yellow-400',
+    purple: 'text-purple-400',
+    blue: 'text-blue-400',
+    green: 'text-green-400',
+    red: 'text-red-400',
+    pink: 'text-pink-400',
+    indigo: 'text-indigo-400'
+  };
+
+  const borderVariants = {
+    yellow: 'border-yellow-400/30',
+    purple: 'border-purple-400/30',
+    blue: 'border-blue-400/30',
+    green: 'border-green-400/30',
+    red: 'border-red-400/30',
+    pink: 'border-pink-400/30',
+    indigo: 'border-indigo-400/30'
+  };
+
+  return (
+    <div 
+      className={`glass rounded-3xl p-6 card-hover text-center border ${borderVariants[event.color]}`}
+      data-testid={`card-${event.id}`}
+    >
+      <img 
+        src={event.image} 
+        alt={event.title} 
+        className="w-full h-48 object-cover rounded-2xl mb-6"
+      />
+      <h4 className={`font-semibold text-xl mb-4 ${colorVariants[event.color]}`}>
+        {event.title}
+      </h4>
+      <p className="text-gray-300 mb-4">{event.description}</p>
+      <div className="mb-4">
+        <h5 className="font-medium text-gray-300 mb-2">Rules:</h5>
+        <ul className="text-sm text-gray-300 space-y-1 text-left pl-5 list-disc">
+          {event.rules.map((rule, index) => (
+            <li key={index}>{rule}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="flex flex-wrap justify-center gap-2 mt-4">
+        {event.tags.map((tag, index) => (
+          <span key={index} className="bg-white/10 px-3 py-1 rounded-full text-sm">
+            {tag}
+          </span>
+        ))}
+        <span className="bg-blue-500/20 px-3 py-1 rounded-full text-sm">
+          {event.teamSize}
+        </span>
+      </div>
+    </div>
+  );
+};
+
+const Events: React.FC = () => {
+  const technicalEvents: EventItem[] = [
+    {
+      id: 'paper-presentation',
+      title: 'Paper Presentation',
+      description: 'Present your research and innovative ideas in AI and Data Science to a panel of expert judges.',
+      image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
+      color: 'yellow',
+      rules: [
+        'Maximum of 4 members per team',
+        '5-10 minutes presentation time',
+        'Submit abstract in advance',
+        'PPT slides required'
+      ],
+      teamSize: '4 Members',
+      tags: ['Research', 'Presentation']
+    },
+    {
+      id: 'project-expo',
+      title: 'Project Expo',
+      description: 'Showcase your innovative projects and prototypes in AI, ML, and Data Science applications.',
+      image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
+      color: 'purple',
+      rules: [
+        'Maximum of 3-4 members per team',
+        'Working prototype required',
+        '10 minutes presentation time',
+        'Bring your own devices'
+      ],
+      teamSize: '3-4 Members',
+      tags: ['Project', 'Demo']
+    },
+    {
+      id: 'code-debugging',
+      title: 'Code Debugging',
+      description: 'Test your coding skills by finding and fixing bugs in the given code snippets against the clock.',
+      image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
+      color: 'blue',
+      rules: [
+        'Team of 1 member',
+        'Multiple debugging rounds',
+        '30 minutes time limit',
+        'No internet access allowed'
+      ],
+      teamSize: '1 Member',
+      tags: ['Coding', 'Debugging']
+    },
+    {
+      id: 'quiz',
+      title: 'Quiz',
+      description: 'Challenge your knowledge in AI, Data Science, and emerging technologies through rapid-fire questions.',
+      image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
+      color: 'green',
+      rules: [
+        'Team of 1 member',
+        'Multiple rounds of questions',
+        '45 minutes total time',
+        'No external help allowed'
+      ],
+      teamSize: '1 Member',
+      tags: ['Quiz', 'Knowledge']
+    }
+  ];
+
+  const nonTechnicalEvents: EventItem[] = [
+    {
+      id: 'connection',
+      title: 'Connection',
+      description: 'A fun word association game that tests your ability to link concepts and think creatively.',
+      image: 'https://images.unsplash.com/photo-1511632765486-a01980e01a18?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
+      color: 'pink',
+      rules: [
+        'Team of 2 members',
+        'Word association challenges',
+        '20 minutes time limit',
+        'Most creative connections win'
+      ],
+      teamSize: '2 Members',
+      tags: ['Word Game', 'Creativity']
+    },
+    {
+      id: 'free-fire',
+      title: 'Free Fire',
+      description: 'Battle royale gaming competition. Show your gaming skills and strategic thinking.',
+      image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
+      color: 'red',
+      rules: [
+        'Team of 4 members (squad)',
+        'Battle royale format',
+        '1 hour tournament time',
+        'Follow game rules strictly'
+      ],
+      teamSize: '4 Members',
+      tags: ['Gaming', 'Strategy']
+    },
+    {
+      id: 'twist-game',
+      title: 'Twist Game',
+      description: 'A challenging game with unexpected twists and turns that will test your adaptability.',
+      image: 'https://images.unsplash.com/photo-1511882150382-421056c89033?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300',
+      color: 'indigo',
+      rules: [
+        'Team of 3 members',
+        'Mystery challenges revealed',
+        '30 minutes time limit',
+        'Adaptability is key'
+      ],
+      teamSize: '3 Members',
+      tags: ['Mystery', 'Challenge']
+    }
+  ];
+
   return (
     <section id="events" className="py-20 px-4 relative scroll-mt-24 md:scroll-mt-28">
       <div className="absolute inset-0 opacity-5">
@@ -20,123 +201,36 @@ export default function Events() {
 
         {/* Technical Events */}
         <div className="mb-20">
-          <h3 className="font-elegant text-3xl font-bold text-center mb-12 text-yellow-400">Technical Events</h3>
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center px-6 py-2 bg-yellow-400/10 border border-yellow-400/30 rounded-full mb-4">
+              <span className="text-yellow-400 font-medium">Technical Events</span>
+            </div>
+            <h3 className="text-3xl font-bold text-white mt-2">Challenge Your Technical Skills</h3>
+          </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            
-            {/* Paper Presentation */}
-            <div className="glass rounded-3xl p-6 card-hover text-center" data-testid="card-paper-presentation">
-              <img 
-                src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Academic presentation" 
-                className="w-full h-48 object-cover rounded-2xl mb-6"
-              />
-              <h4 className="font-semibold text-xl mb-4 text-yellow-400">Paper Presentation</h4>
-              <p className="text-gray-300 mb-6">Present your research and innovative ideas in AI and Data Science to a panel of expert judges.</p>
-              <div className="flex justify-center space-x-4 text-sm">
-                <span className="bg-purple-500/20 px-3 py-1 rounded-full">Research</span>
-                <span className="bg-blue-500/20 px-3 py-1 rounded-full">Innovation</span>
-              </div>
-            </div>
-
-            {/* Project Expo */}
-            <div className="glass rounded-3xl p-6 card-hover text-center" data-testid="card-project-expo">
-              <img 
-                src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Project demonstration" 
-                className="w-full h-48 object-cover rounded-2xl mb-6"
-              />
-              <h4 className="font-semibold text-xl mb-4 text-purple-400">Project Expo</h4>
-              <p className="text-gray-300 mb-6">Showcase your innovative projects and prototypes in AI, ML, and Data Science applications.</p>
-              <div className="flex justify-center space-x-4 text-sm">
-                <span className="bg-green-500/20 px-3 py-1 rounded-full">Demo</span>
-                <span className="bg-yellow-500/20 px-3 py-1 rounded-full">Prototype</span>
-              </div>
-            </div>
-
-            {/* Code Debugging */}
-            <div className="glass rounded-3xl p-6 card-hover text-center" data-testid="card-code-debugging">
-              <img 
-                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Programming code" 
-                className="w-full h-48 object-cover rounded-2xl mb-6"
-              />
-              <h4 className="font-semibold text-xl mb-4 text-blue-400">Code Debugging</h4>
-              <p className="text-gray-300 mb-6">Test your programming skills by identifying and fixing bugs in complex code scenarios.</p>
-              <div className="flex justify-center space-x-4 text-sm">
-                <span className="bg-red-500/20 px-3 py-1 rounded-full">Debugging</span>
-                <span className="bg-orange-500/20 px-3 py-1 rounded-full">Logic</span>
-              </div>
-            </div>
-
-            {/* Quiz */}
-            <div className="glass rounded-3xl p-6 card-hover text-center" data-testid="card-technical-quiz">
-              <img 
-                src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Quiz competition" 
-                className="w-full h-48 object-cover rounded-2xl mb-6"
-              />
-              <h4 className="font-semibold text-xl mb-4 text-green-400">Technical Quiz</h4>
-              <p className="text-gray-300 mb-6">Challenge your knowledge in AI, Data Science, and emerging technologies through rapid-fire questions.</p>
-              <div className="flex justify-center space-x-4 text-sm">
-                <span className="bg-blue-500/20 px-3 py-1 rounded-full">Knowledge</span>
-                <span className="bg-purple-500/20 px-3 py-1 rounded-full">Speed</span>
-              </div>
-            </div>
+            {technicalEvents.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
           </div>
         </div>
 
         {/* Non-Technical Events */}
         <div>
-          <h3 className="font-elegant text-3xl font-bold text-center mb-12 text-purple-400">Non-Technical Events</h3>
-          <div className="grid md:grid-cols-3 gap-8">
-            
-            {/* Connection */}
-            <div className="glass rounded-3xl p-6 card-hover text-center" data-testid="card-connection">
-              <img 
-                src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Team networking" 
-                className="w-full h-48 object-cover rounded-2xl mb-6"
-              />
-              <h4 className="font-semibold text-xl mb-4 text-yellow-400">Connection</h4>
-              <p className="text-gray-300 mb-6">Build meaningful connections through interactive networking games and team-building activities.</p>
-              <div className="flex justify-center space-x-4 text-sm">
-                <span className="bg-pink-500/20 px-3 py-1 rounded-full">Networking</span>
-                <span className="bg-cyan-500/20 px-3 py-1 rounded-full">Teamwork</span>
-              </div>
+          <div className="text-center mb-12">
+            <div className="inline-flex items-center justify-center px-6 py-2 bg-pink-400/10 border border-pink-400/30 rounded-full mb-4">
+              <span className="text-pink-400 font-medium">Non-Technical Events</span>
             </div>
-
-            {/* Free Fire */}
-            <div className="glass rounded-3xl p-6 card-hover text-center" data-testid="card-free-fire">
-              <img 
-                src="https://images.unsplash.com/photo-1542751371-adc38448a05e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Gaming competition" 
-                className="w-full h-48 object-cover rounded-2xl mb-6"
-              />
-              <h4 className="font-semibold text-xl mb-4 text-red-400">Free Fire Tournament</h4>
-              <p className="text-gray-300 mb-6">Compete in the ultimate mobile gaming championship and prove your strategic gaming skills.</p>
-              <div className="flex justify-center space-x-4 text-sm">
-                <span className="bg-red-500/20 px-3 py-1 rounded-full">Gaming</span>
-                <span className="bg-orange-500/20 px-3 py-1 rounded-full">Strategy</span>
-              </div>
-            </div>
-
-            {/* Twist Game */}
-            <div className="glass rounded-3xl p-6 card-hover text-center" data-testid="card-twist-game">
-              <img 
-                src="https://images.unsplash.com/photo-1606092195730-5d7b9af1efc5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
-                alt="Puzzle game" 
-                className="w-full h-48 object-cover rounded-2xl mb-6"
-              />
-              <h4 className="font-semibold text-xl mb-4 text-cyan-400">Twist Game</h4>
-              <p className="text-gray-300 mb-6">Engage in mind-bending puzzles and creative challenges that test your lateral thinking abilities.</p>
-              <div className="flex justify-center space-x-4 text-sm">
-                <span className="bg-indigo-500/20 px-3 py-1 rounded-full">Puzzles</span>
-                <span className="bg-teal-500/20 px-3 py-1 rounded-full">Creativity</span>
-              </div>
-            </div>
+            <h3 className="text-3xl font-bold text-white mt-2">Fun & Creative Challenges</h3>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {nonTechnicalEvents.map((event) => (
+              <EventCard key={event.id} event={event} />
+            ))}
           </div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default Events;

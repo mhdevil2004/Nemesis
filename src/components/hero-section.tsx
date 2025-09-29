@@ -35,9 +35,28 @@ export default function HeroSection() {
           <span className="block text-white mb-4">College of Engineering</span>
         </h1>
         
-        <div className="mb-8">
-          <h2 className="font-script text-4xl sm:text-6xl md:text-8xl gradient-text animate-glow mb-4">NEMESIS 2025</h2>
-          <p className="text-base sm:text-xl md:text-2xl text-gray-300 font-elegant animate-slide-up">National Level Technical Symposium</p>
+        <div className="mb-6 max-w-4xl mx-auto flex flex-col items-center">
+          <h2 className="font-script text-4xl sm:text-5xl md:text-6xl lg:text-7xl gradient-text animate-glow leading-none">
+            <span className="inline-block">NEMESIS</span>{' '}
+            <span className="inline-block sm:ml-2">2025</span>
+          </h2>
+          
+          {/* Date Display */}
+          <div className="flex flex-col items-center gap-2 my-6">
+            <span className="text-yellow-400 text-lg sm:text-xl font-semibold tracking-wider">SAVE THE DATE</span>
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-yellow-400 to-purple-500 rounded-full blur opacity-30"></div>
+              <div className="relative px-6 py-2 bg-gradient-to-r from-slate-800/80 to-slate-900/80 backdrop-blur-sm rounded-full border border-purple-500/30">
+                <span className="text-white font-bold text-2xl sm:text-3xl md:text-4xl tracking-wider">
+                  OCTOBER 14
+                </span>
+              </div>
+            </div>
+          </div>
+          
+          <p className="text-base sm:text-xl md:text-2xl text-gray-300 font-elegant animate-slide-up mt-6">
+            National Level Technical Symposium
+          </p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-slide-up" style={{ animationDelay: '0.5s' }}>

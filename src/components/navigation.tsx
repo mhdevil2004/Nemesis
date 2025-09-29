@@ -43,13 +43,6 @@ export default function Navigation() {
               Home
             </button>
             <button 
-              onClick={() => scrollToSection('about-college')} 
-              className="hover:text-yellow-400 transition-colors duration-300"
-              data-testid="nav-about-college"
-            >
-              About College
-            </button>
-            <button 
               onClick={() => scrollToSection('about-nemesis')} 
               className="hover:text-yellow-400 transition-colors duration-300"
               data-testid="nav-about-nemesis"
@@ -69,13 +62,6 @@ export default function Navigation() {
               data-testid="nav-events"
             >
               Events
-            </button>
-            <button 
-              onClick={() => scrollToSection('bus-routes')} 
-              className="hover:text-yellow-400 transition-colors duration-300"
-              data-testid="nav-bus-routes"
-            >
-              Bus Routes
             </button>
             <button 
               onClick={() => scrollToSection('location')} 
