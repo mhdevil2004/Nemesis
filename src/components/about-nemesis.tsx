@@ -1,9 +1,11 @@
+import { motion } from 'framer-motion';
+
 export default function AboutNemesis() {
   return (
     <section id="about-nemesis" className="py-20 px-4 relative scroll-mt-24 md:scroll-mt-28">
       <div className="absolute inset-0 opacity-10">
         <img 
-          src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=1080" 
+          src="https://images.unsplash.com/photo-1526378726238-2e8e91d95707" 
           alt="Technology circuit background" 
           className="w-full h-full object-cover"
         />
@@ -16,7 +18,13 @@ export default function AboutNemesis() {
         </div>
 
         <div className="grid lg:grid-cols-3 gap-8 mb-16">
-          <div className="lg:col-span-2 glass rounded-3xl p-8 card-hover">
+          <motion.div
+            initial={{ x: -80, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+            className="lg:col-span-2 glass rounded-3xl p-8 card-hover"
+          >
             <h3 className="font-script text-4xl text-yellow-400 mb-6">The Genesis of Innovation</h3>
             <p className="text-gray-300 text-lg leading-relaxed mb-6">
               Nemesis is the prestigious national-level symposium conducted by the B.Tech Artificial Intelligence 
@@ -41,47 +49,83 @@ export default function AboutNemesis() {
                 #Innovation
               </span>
             </div>
-          </div>
+          </motion.div>
 
           <div className="space-y-6">
-            <div className="glass rounded-2xl p-6 card-hover">
+            <motion.div
+              initial={{ y: 80, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+              className="glass rounded-2xl p-6 card-hover"
+            >
               <i className="fas fa-calendar-check text-yellow-400 text-2xl mb-3"></i>
               <h4 className="font-semibold text-lg mb-2">Event Date</h4>
               <p className="text-gray-300" data-testid="text-event-date">October-14, 2025</p>
-            </div>
+            </motion.div>
 
             
 
-            <div className="glass rounded-2xl p-6 card-hover">
+            <motion.div
+              initial={{ x: 80, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+              className="glass rounded-2xl p-6 card-hover"
+            >
               <i className="fas fa-trophy text-blue-400 text-2xl mb-3"></i>
               <h4 className="font-semibold text-lg mb-2">Prize Pool</h4>
               <p className="text-gray-300" data-testid="text-prize-pool">Cash prize and certificates</p>
-            </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Highlights Grid */}
         <div className="grid md:grid-cols-4 gap-6">
-          <div className="glass rounded-2xl p-6 text-center card-hover">
+          <motion.div
+            initial={{ y: -80, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+            className="glass rounded-2xl p-6 text-center card-hover"
+          >
             <i className="fas fa-brain text-purple-500 text-3xl mb-4"></i>
             <h4 className="font-semibold mb-2">AI Focus</h4>
             <p className="text-sm text-gray-400">Cutting-edge AI research and applications</p>
-          </div>
-          <div className="glass rounded-2xl p-6 text-center card-hover">
+          </motion.div>
+          <motion.div
+            initial={{ x: -80, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+            className="glass rounded-2xl p-6 text-center card-hover"
+          >
             <i className="fas fa-chart-line text-blue-500 text-3xl mb-4"></i>
             <h4 className="font-semibold mb-2">Data Science</h4>
             <p className="text-sm text-gray-400">Advanced analytics and insights</p>
-          </div>
-          <div className="glass rounded-2xl p-6 text-center card-hover">
+          </motion.div>
+          <motion.div
+            initial={{ x: 80, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+            className="glass rounded-2xl p-6 text-center card-hover"
+          >
             <i className="fas fa-network-wired text-green-500 text-3xl mb-4"></i>
             <h4 className="font-semibold mb-2">Networking</h4>
             <p className="text-sm text-gray-400">Connect with industry experts</p>
-          </div>
-          <div className="glass rounded-2xl p-6 text-center card-hover">
+          </motion.div>
+          <motion.div
+            initial={{ y: 80, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+            className="glass rounded-2xl p-6 text-center card-hover"
+          >
             <i className="fas fa-rocket text-yellow-500 text-3xl mb-4"></i>
             <h4 className="font-semibold mb-2">Innovation</h4>
             <p className="text-sm text-gray-400">Showcase groundbreaking projects</p>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

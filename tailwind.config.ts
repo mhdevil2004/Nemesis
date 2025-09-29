@@ -5,6 +5,16 @@ export default {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
+      keyframes: {
+        dropIn: {
+          '0%': { transform: 'translateY(-50px)', opacity: '0' },
+          '80%': { transform: 'translateY(5px)' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+      },
+      animation: {
+        'dropIn': 'dropIn 0.8s ease-out forwards',
+      },
       borderRadius: {
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
@@ -118,6 +128,7 @@ export default {
         "accordion-up": "accordion-up 0.2s ease-out",
         float: "float 6s ease-in-out infinite",
         glow: "glow 2s ease-in-out infinite alternate",
+        marquee: "marquee 20s linear infinite",
         "slide-up": "slide-up 0.8s ease-out",
         "fade-in": "fade-in 1s ease-out",
         "spin-slow": "spin-slow 8s linear infinite",

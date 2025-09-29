@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 export default function AboutCollege() {
   return (
     <section id="about-college" className="py-20 px-4 scroll-mt-24 md:scroll-mt-28">
@@ -8,7 +10,13 @@ export default function AboutCollege() {
         </div>
 
         <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="glass rounded-3xl p-8 card-hover">
+          <motion.div
+            initial={{ x: -80, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+            className="glass rounded-3xl p-8 card-hover"
+          >
             <img 
               src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" 
               alt="College building exterior" 
@@ -34,35 +42,53 @@ export default function AboutCollege() {
                 <p className="text-sm text-gray-400">Faculty</p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           <div className="space-y-8">
-            <div className="glass rounded-3xl p-8 card-hover">
+            <motion.div
+              initial={{ y: 80, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+              className="glass rounded-3xl p-8 card-hover"
+            >
               <i className="fas fa-award text-yellow-400 text-3xl mb-4"></i>
               <h3 className="font-elegant text-xl font-semibold mb-3">Accreditation & Recognition</h3>
               <p className="text-gray-300">
                 Our college is accredited by NAAC and approved by AICTE, ensuring world-class education standards 
                 and internationally recognized degrees.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="glass rounded-3xl p-8 card-hover">
+            <motion.div
+              initial={{ x: 80, opacity: 0 }}
+              whileInView={{ x: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+              className="glass rounded-3xl p-8 card-hover"
+            >
               <i className="fas fa-lightbulb text-purple-400 text-3xl mb-4"></i>
               <h3 className="font-elegant text-xl font-semibold mb-3">Innovation Hub</h3>
               <p className="text-gray-300">
                 State-of-the-art laboratories, research centers, and innovation hubs that foster creativity 
                 and practical learning among students.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="glass rounded-3xl p-8 card-hover">
+            <motion.div
+              initial={{ y: -80, opacity: 0 }}
+              whileInView={{ y: 0, opacity: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+              className="glass rounded-3xl p-8 card-hover"
+            >
               <i className="fas fa-handshake text-blue-400 text-3xl mb-4"></i>
               <h3 className="font-elegant text-xl font-semibold mb-3">Industry Partnerships</h3>
               <p className="text-gray-300">
                 Strong industry collaborations providing students with internships, placements, and 
                 real-world project experiences.
               </p>
-            </div>
+            </motion.div>
           </div>
         </div>
       </div>

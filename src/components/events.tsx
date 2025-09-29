@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 
 interface EventItem {
   id: string;
@@ -11,7 +12,21 @@ interface EventItem {
   tags: string[];
 }
 
-const EventCard: React.FC<{ event: EventItem }> = ({ event }) => {
+const directions = ['left', 'right', 'up', 'down'];
+
+const getInitial = (direction: string) => {
+  switch (direction) {
+    case 'left': return { x: -80, opacity: 0 };
+    case 'right': return { x: 80, opacity: 0 };
+    case 'up': return { y: -80, opacity: 0 };
+    case 'down': return { y: 80, opacity: 0 };
+    default: return { opacity: 0 };
+  }
+};
+
+const getAnimate = { x: 0, y: 0, opacity: 1 };
+
+const EventCard: React.FC<{ event: EventItem; direction: string; index: number }> = ({ event, direction, index }) => {
   const colorVariants = {
     yellow: 'text-yellow-400',
     purple: 'text-purple-400',
@@ -33,7 +48,11 @@ const EventCard: React.FC<{ event: EventItem }> = ({ event }) => {
   };
 
   return (
-    <div 
+    <motion.div
+      initial={getInitial(direction)}
+      whileInView={getAnimate}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.7, delay: index * 0.15, type: 'spring', bounce: 0.3 }}
       className={`glass rounded-3xl p-6 card-hover text-center border ${borderVariants[event.color]}`}
       data-testid={`card-${event.id}`}
     >
@@ -49,14 +68,14 @@ const EventCard: React.FC<{ event: EventItem }> = ({ event }) => {
       <div className="mb-4">
         <h5 className="font-medium text-gray-300 mb-2">Rules:</h5>
         <ul className="text-sm text-gray-300 space-y-1 text-left pl-5 list-disc">
-          {event.rules.map((rule, index) => (
-            <li key={index}>{rule}</li>
+          {event.rules.map((rule, idx) => (
+            <li key={idx}>{rule}</li>
           ))}
         </ul>
       </div>
       <div className="flex flex-wrap justify-center gap-2 mt-4">
-        {event.tags.map((tag, index) => (
-          <span key={index} className="bg-white/10 px-3 py-1 rounded-full text-sm">
+        {event.tags.map((tag, idx) => (
+          <span key={idx} className="bg-white/10 px-3 py-1 rounded-full text-sm">
             {tag}
           </span>
         ))}
@@ -64,7 +83,7 @@ const EventCard: React.FC<{ event: EventItem }> = ({ event }) => {
           {event.teamSize}
         </span>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
@@ -208,8 +227,13 @@ const Events: React.FC = () => {
             <h3 className="text-3xl font-bold text-white mt-2">Challenge Your Technical Skills</h3>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {technicalEvents.map((event) => (
-              <EventCard key={event.id} event={event} />
+            {technicalEvents.map((event, idx) => (
+              <EventCard 
+                key={event.id} 
+                event={event} 
+                direction={directions[idx % directions.length]} 
+                index={idx}
+              />
             ))}
           </div>
         </div>
@@ -223,8 +247,13 @@ const Events: React.FC = () => {
             <h3 className="text-3xl font-bold text-white mt-2">Fun & Creative Challenges</h3>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {nonTechnicalEvents.map((event) => (
-              <EventCard key={event.id} event={event} />
+            {nonTechnicalEvents.map((event, idx) => (
+              <EventCard 
+                key={event.id} 
+                event={event} 
+                direction={directions[idx % directions.length]} 
+                index={idx}
+              />
             ))}
           </div>
         </div>

@@ -1,3 +1,5 @@
+import { motion } from 'framer-motion';
+
 export default function BusRoutes() {
   const routes = [
     {
@@ -57,7 +59,15 @@ export default function BusRoutes() {
 
           <div className="space-y-8">
             {routes.map((route, index) => (
-              <div key={index} className="flex flex-col md:flex-row md:items-start md:space-x-8 space-y-4 md:space-y-0" data-testid={`route-${index}`}>
+              <motion.div
+                key={index}
+                initial={index % 2 === 0 ? { x: -80, opacity: 0 } : { x: 80, opacity: 0 }}
+                whileInView={{ x: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, delay: index * 0.1, type: 'spring', bounce: 0.3 }}
+                className="flex flex-col md:flex-row md:items-start md:space-x-8 space-y-4 md:space-y-0" 
+                data-testid={`route-${index}`}
+              >
                 <div className={`w-16 h-16 bg-gradient-to-br ${route.color} rounded-full flex items-center justify-center relative z-10 self-center md:self-auto`}>
                   {index === routes.length - 1 ? (
                     <i className="fas fa-star text-white text-xl"></i>
@@ -65,7 +75,13 @@ export default function BusRoutes() {
                     <i className="fas fa-bus text-white text-xl"></i>
                   )}
                 </div>
-                <div className="glass rounded-2xl p-6 flex-1 card-hover">
+                <motion.div
+                  initial={{ y: 80, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.7, delay: index * 0.1 + 0.1, type: 'spring', bounce: 0.3 }}
+                  className="glass rounded-2xl p-6 flex-1 card-hover"
+                >
                   <h3 className="font-semibold text-xl mb-3 text-yellow-400">{route.title}</h3>
                   <p className="text-gray-300 mb-4">{route.description}</p>
                   <div className="flex flex-wrap gap-2">
@@ -79,8 +95,8 @@ export default function BusRoutes() {
                     </span>
                     <span className="bg-green-500/20 px-3 py-1 rounded-full text-sm">{route.duration}</span>
                   </div>
-                </div>
-              </div>
+                </motion.div>
+              </motion.div>
             ))}
           </div>
         </div>
