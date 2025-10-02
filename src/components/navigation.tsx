@@ -82,10 +82,18 @@ export default function Navigation() {
           {/* Mobile Menu Button */}
           <button 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden text-white hover:text-yellow-400"
+            className="md:hidden text-white hover:text-yellow-400 focus:outline-none"
             data-testid="mobile-menu-button"
+            aria-label="Open menu"
           >
-            <i className="fas fa-bars text-xl"></i>
+            {/* Font Awesome Hamburger */}
+            <i className="fas fa-bars text-2xl sm:text-3xl" style={{display: 'inline'}}></i>
+            {/* Fallback SVG Hamburger */}
+            <svg className="inline-block ml-2 sm:ml-0" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{verticalAlign: 'middle'}}>
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           </button>
         </div>
       </div>

@@ -77,6 +77,27 @@ export default function AboutNemesis() {
               <h4 className="font-semibold text-lg mb-2">Prize Pool</h4>
               <p className="text-gray-300" data-testid="text-prize-pool">Cash prize and certificates</p>
             </motion.div>
+
+              {/* Instagram Card */}
+              <motion.div
+                initial={{ y: 80, opacity: 0 }}
+                whileInView={{ y: 0, opacity: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, type: 'spring', bounce: 0.3 }}
+                className="glass rounded-2xl p-6 card-hover flex flex-col items-center"
+              >
+                <a
+                  href="https://www.instagram.com/nemesis.2k25?igsh=MWZ6NjZzd3QyaG9wbw=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex flex-col items-center w-full"
+                >
+                  <i className="fab fa-instagram text-pink-500 text-2xl mb-3"></i>
+                  <h4 className="font-semibold text-lg mb-2">Follow Us</h4>
+                  <p className="text-gray-300 text-center">@nemesis.2k25</p>
+                  <span className="mt-2 inline-block bg-gradient-to-r from-pink-500 to-yellow-500 text-white px-4 py-1 rounded-full text-xs font-semibold">Instagram</span>
+                </a>
+              </motion.div>
           </div>
         </div>
 

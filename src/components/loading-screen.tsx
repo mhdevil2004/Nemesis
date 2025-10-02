@@ -29,36 +29,33 @@ export default function LoadingScreen() {
   if (!isVisible) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 transition-opacity duration-500 p-4">
-      <div className="text-center w-full max-w-2xl mx-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 transition-opacity duration-500 p-0">
+      <div className="flex flex-col items-center justify-center w-full max-w-lg mx-auto text-center min-h-screen px-2 py-6 sm:px-4 sm:py-8" style={{justifyContent: 'center', minHeight: '100vh'}}>
         {/* Animated Title */}
-        <h1 className="font-calligraphy text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-2">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 bg-[length:200%_auto] animate-gradient">
+        <h1 className="font-script text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-extrabold mb-4 tracking-tight animate-fade-in" style={{letterSpacing: '-2px'}}>
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 via-purple-500 to-blue-500 bg-[length:200%_auto] animate-gradient">
             NEMESIS 2025
           </span>
         </h1>
-        
-        <p className="text-xl md:text-2xl text-gray-300 mb-8 animate-pulse">
-          Loading Excellence...
+        <p className="text-base xs:text-lg sm:text-xl md:text-2xl text-gray-200 mb-8 animate-pulse font-elegant font-semibold">
+          Beyond Control
         </p>
-        
         {/* Enhanced Progress Bar */}
-        <div className="w-80 max-w-full h-2 bg-gray-800 rounded-full mx-auto overflow-hidden shadow-lg">
+        <div className="w-full max-w-[220px] xs:max-w-xs sm:max-w-md h-3 bg-gray-800 rounded-full mx-auto overflow-hidden shadow-lg mb-6">
           <div 
             id="progress-bar" 
             className="h-full bg-gradient-to-r from-yellow-400 via-purple-500 to-blue-500 rounded-full transform -translate-x-full transition-transform duration-[3000ms] ease-out"
           ></div>
         </div>
-        
         {/* Loading Animation */}
-        <div className="flex justify-center mt-8 space-x-2">
+        <div className="flex justify-center mt-6 space-x-2">
           {[...Array(5)].map((_, i) => (
             <div 
               key={i}
-              className="w-3 h-3 bg-yellow-400 rounded-full animate-bounce"
+              className="w-3 h-3 xs:w-4 xs:h-4 bg-yellow-400 rounded-full animate-bounce shadow-lg"
               style={{
-                animationDelay: `${i * 0.1}s`,
-                animationDuration: '1s',
+                animationDelay: `${i * 0.12}s`,
+                animationDuration: '1.1s',
                 animationIterationCount: 'infinite'
               }}
             />
